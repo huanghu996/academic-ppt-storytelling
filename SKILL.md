@@ -26,6 +26,8 @@ Read by phase. For a narrow revision, load only the relevant guidance.
 | [scientific-argument.md](references/scientific-argument.md) | Claims, evidence ledger, inference strength, and talk-specific argument structures | Building or reviewing the scientific argument |
 | [storyboard.md](references/storyboard.md) | Slide cards, transitions, pacing, timing, and a complete worked outline | Planning a multi-slide narrative |
 | [evidence-visuals.md](references/evidence-visuals.md) | Match visual encodings to evidence and preserve scientific meaning | Selecting, redrawing, or laying out figures |
+| [technical-route-figures.md](references/technical-route-figures.md) | Journal-style method and process diagrams (panels, swimlanes, level matrices, gate lists) and plain wording without a generated tone | Drawing any method, process, workflow, or acceptance slide; reviewing slide wording |
+| [deck-harness.md](references/deck-harness.md) | Automated pre-delivery checks for wording, structure, source maintainability, build output, and privacy, plus the checks that stay manual | After every build and before delivering or publishing |
 | [animation-patterns.md](references/animation-patterns.md) | Stable diagrams, progressive emphasis, real time, and static alternatives | Adding any reveal, animation, or temporal sequence |
 | [implementation.md](references/implementation.md) | Format routing, editable objects, source management, and verification | Producing presentation files |
 | [sjtubeamer.md](references/sjtubeamer.md) | Pinned GitHub theme, build commands, overlays, handouts, citations, and troubleshooting | Producing a new talk by default, or any requested LaTeX slides |
@@ -110,6 +112,8 @@ Set a small visual system:
 
 Redraw from actual data when available, retaining transformations and provenance. With only a published image, reuse a traceable image or a clearly located detail view. Do not represent visually estimated values as original data. A schematic can explain a hypothesis but cannot stand in for measurement or simulation evidence.
 
+For method, process, workflow, or acceptance slides, read `references/technical-route-figures.md` and follow its layout patterns, palette discipline, and wording rules.
+
 **Output of this phase**: visual decisions for each slide, shared style rules, and unresolved figure needs.
 
 ### Phase 4 · Build the Talk and Add Only Useful Motion
@@ -140,7 +144,7 @@ Verify format routing: a new generic presentation request uses the bundled SJTUB
 
 Repeat the Phase 2 logic check on the actual final slide sequence, including inserted pages and section boundaries. Check that explanations survived layout edits and static export, added pages preserve the argument and budget, and the closing answer follows from evidence shown in the main talk. Repair any remaining gaps before delivery. This is an agent reasoning task; passing the optional JSON checker does not perform it.
 
-Render and inspect every delivered page. Inspect important intermediate states when using reveals. Static rendering does not prove playback in another viewer. For Beamer, compile and inspect both the presentation and complete handout; count frames and exported pages separately.
+Run `python scripts/check_deck.py main.tex --log main.log` after each build and resolve every failure and warning (see `references/deck-harness.md`); before anything leaves the user's machine, run its `--privacy-scan`. Render and inspect every delivered page. Inspect important intermediate states when using reveals. Static rendering does not prove playback in another viewer. For Beamer, compile and inspect both the presentation and complete handout; count frames and exported pages separately.
 
 Missing evidence permits a clearly marked draft or a question/plan formulation. It does not permit a verified-result claim. Report consequential unverified items honestly.
 
